@@ -4,7 +4,7 @@
 export const site = {
   name: "Kaku's Studio",
   /** Owner's WhatsApp number in international format, digits only (e.g. 919876543210). */
-  whatsappNumber: '910000000000', // TODO: replace with the real number
+  whatsappNumber: '917619243662', // +91 76192 43662
   currency: '₹',
 
   home: {

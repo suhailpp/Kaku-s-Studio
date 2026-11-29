@@ -120,7 +120,7 @@ Add-ons (from Figma): `addOns: [{ label, price }]` shown as priced checkboxes, p
 
 ## 10. Open questions
 
-- [ ] Owner's WhatsApp number (placeholder in `src/config/site.ts`).
+- [x] Owner's WhatsApp number: +91 76192 43662 (`src/config/site.ts`).
 - [ ] Final code prefixes for Bouquets and Calligraphy (`BQ`, `CL`?).
 - [ ] Spelling: Burqa or Burkha?
 - [ ] Real product photos, videos and prices for Calligraphy and Bouquets (placeholders for now).
