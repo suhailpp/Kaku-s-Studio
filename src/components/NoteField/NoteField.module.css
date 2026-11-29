@@ -1,0 +1,31 @@
+.panel {
+  display: block;
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  overflow: hidden;
+}
+.title {
+  display: block;
+  padding: 10px 16px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--panel-label);
+}
+.input {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  border: 2px solid var(--panel);
+  border-radius: var(--radius-panel);
+  background: var(--white);
+  font: 400 15px/1.45 var(--font-body);
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.input::placeholder { color: #9a9a92; }
+.input:focus { border-color: var(--red); }
+@media (max-width: 767px) {
+  .input { padding: 12px 14px; font-size: 16px; } /* 16px stops iOS zooming in */
+}

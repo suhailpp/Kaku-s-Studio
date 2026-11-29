@@ -1,0 +1,15 @@
+.shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+.page {
+  display: flex; /* also a new formatting context, so child margins don't collapse through */
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.page > footer {
+  margin-top: auto; /* footer always ends at the bottom of the screen */
+}

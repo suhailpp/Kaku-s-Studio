@@ -1,0 +1,130 @@
+.card {
+  width: 100%;
+}
+.media {
+  position: relative;
+  aspect-ratio: var(--media-ratio);
+  overflow: hidden;
+  background: #e9e7e1;
+}
+.mediaLink,
+.slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.mediaEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* product photos are already 4:5, so nothing is cut off */
+  transition: transform 1.2s var(--ease-out);
+}
+.card:hover .mediaEl {
+  transform: scale(1.03);
+}
+
+/* Chevrons: hidden until hover (always shown on touch screens, which can't hover). */
+.caret {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ink);
+  opacity: 0;
+  translate: var(--nudge, 0) -50%;
+  transition: opacity 0.4s var(--ease-out), translate 0.4s var(--ease-out), background 0.3s;
+}
+.next { right: 14px; --nudge: 6px; }
+.prev { left: 14px; --nudge: -6px; }
+.card:hover .caret,
+.caret:focus-visible {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.caret:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.card:hover .dots { opacity: 1; }
+.dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  transition: width 0.3s var(--ease-out), background 0.3s;
+}
+.dots span[data-active] { width: 14px; background: var(--white); }
+@media (hover: none) {
+  .caret { opacity: 0.9; translate: 0 -50%; }
+  .dots { opacity: 1; }
+}
+
+.videoTag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.meta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 52px;
+}
+.name {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--ink);
+}
+.price {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.45s var(--ease-out);
+}
+.card:hover .price {
+  transform: translateY(-3px);
+}
+@media (max-width: 767px) {
+  .meta { height: 42px; }
+  .name { font-size: 14px; line-height: 18px; }
+  .price { height: 30px; top: -15px; padding: 0 10px; font-size: 13px; }
+  .caret { width: 28px; height: 28px; }
+  .next { right: 8px; }
+  .prev { left: 8px; }
+}

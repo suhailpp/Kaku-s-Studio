@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1926" height="1374" viewBox="0 0 1926 1374" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Union" opacity="0.4" filter="url(#filter0_f_0_4)">
+<path d="M1914 1362H12V12H1914V1362ZM534.5 886V962H647.5V886H534.5ZM658.5 886V962H771.5V886H658.5ZM782.5 886V962H895.5V886H782.5ZM906.5 886V962H1019.5V886H906.5ZM1030.5 886V962H1143.5V886H1030.5ZM1154.5 886V962H1267.5V886H1154.5ZM1278.5 886V962H1391.5V886H1278.5ZM963 412C723.308 412 529 606.308 529 846V875H1397V846C1397 606.308 1202.69 412 963 412Z" fill="#CA7866"/>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="0" y="0" width="1926" height="1374" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_0_4"/>
+</filter>
+</defs>
+</svg>

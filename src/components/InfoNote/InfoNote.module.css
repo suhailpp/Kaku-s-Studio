@@ -1,0 +1,19 @@
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: var(--note-size, 20px);
+  line-height: normal;
+}
+.icon {
+  flex: none;
+  width: calc(var(--note-size, 20px) * 1.3);
+  height: calc(var(--note-size, 20px) * 1.3);
+}
+.light { color: var(--white); }
+.dark { color: var(--ink); }
+.dark .icon { color: var(--info-blue); }
+@media (max-width: 767px) {
+  .note { --note-size: 15px; }
+}

@@ -1,0 +1,29 @@
+.group { border: 0; margin: 0; padding: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.size { position: relative; cursor: pointer; }
+.size[data-selected] { margin: 0 4px; }
+.circle {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.3s var(--ease-out);
+}
+.wide .circle { padding: 0 16px; font-size: 14px; }
+.size:hover .circle { transform: scale(1.05); }
+.ring {
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid var(--red);
+  border-radius: var(--radius-pill);
+}
+.size:has(input:focus-visible) .circle { outline: 2px solid var(--red); outline-offset: 6px; }
+@media (max-width: 767px) {
+  .row { gap: 8px; }
+  .circle { min-width: 44px; height: 44px; font-size: 14px; }
+}

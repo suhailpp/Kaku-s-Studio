@@ -1,0 +1,24 @@
+.wrap { position: relative; display: inline-flex; }
+.button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  transition: transform 0.35s var(--ease-out);
+}
+.button:hover { transform: rotate(-12deg) scale(1.05); }
+.toast {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+  white-space: nowrap;
+}

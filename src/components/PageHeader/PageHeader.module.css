@@ -1,0 +1,14 @@
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(var(--content), 100% - 2 * var(--gutter));
+  min-height: 64px;
+  margin: 99px auto 0; /* Figma: header row at y 99 */
+}
+.back { justify-self: start; }
+.title { justify-self: center; }
+@media (max-width: 767px) {
+  .header { margin-top: 64px; grid-template-columns: 44px 1fr 44px; }
+}

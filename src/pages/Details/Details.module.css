@@ -1,0 +1,119 @@
+/* Thumbs + 4:5 image · gap · info column. Calm, smaller type than the Figma frame (by request). */
+.page { padding-bottom: 160px; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 684px) minmax(0, 460px);
+  justify-content: center;
+  column-gap: min(96px, 6vw);
+  width: min(1260px, 100% - 2 * var(--gutter));
+  margin: 64px auto 0;
+}
+.gallery { align-self: start; }
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+  padding-top: 4px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  --note-size: 14px;
+}
+.group {
+  margin-bottom: 8px;
+  font-family: var(--font-label);
+  font-size: 14px;
+  color: var(--red);
+}
+.name {
+  font-weight: 600;
+  font-size: clamp(26px, 2.2vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.description {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 48ch;
+}
+.attention { animation: nudge 0.5s ease-in-out 2; }
+@keyframes nudge {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -6px 0; }
+  75% { translate: 6px 0; }
+}
+.missing {
+  color: var(--red);
+  font-weight: 500;
+  font-size: 14px;
+  overflow: hidden;
+}
+.orderBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 15px;
+}
+.totalBlock { display: flex; flex-direction: column; gap: 4px; }
+.total {
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1;
+}
+.code {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.actions { display: flex; align-items: center; gap: 10px; }
+.actions a { height: 44px; padding: 6px 16px 6px 12px; font-size: 16px; }
+.actions a svg { width: 24px; height: 24px; }
+.actions button { width: 44px; height: 44px; }
+
+@media (max-width: 1199px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; padding-left: 0; }
+  .orderBar { flex-wrap: wrap; }
+  .actions { margin-left: auto; }
+}
+@media (max-width: 767px) {
+  .page { padding-bottom: 40px; }
+  :global(main):has(.page) > footer { --footer-extra: calc(76px + env(safe-area-inset-bottom)); }
+  .layout { grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-top: 24px; }
+  .name { margin-bottom: 0; }
+  .description { font-size: 14px; }
+  .stack { gap: 22px; }
+  /* Sticky order bar so ordering is always one tap away. */
+  .orderBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(245, 244, 240, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, 0.18);
+  }
+  .total { font-size: 22px; }
+  .actions { gap: 8px; }
+  .actions a { padding: 6px 14px 6px 10px; font-size: 15px; }
+  .actions a svg { width: 24px; height: 24px; }
+  .actions button { width: 44px; height: 44px; }
+}

@@ -1,0 +1,40 @@
+/* Design tokens — values taken from Figma (file 9NJhhFg5znFuV0BrXYij3b). */
+:root {
+  /* Colour */
+  --red: #b11a19;
+  --sun: #ff9c75;
+  --coral: #e98e6e; /* sun + veil, as rendered */
+  --hero-veil: #ca7866;
+  --paper: #f5f4f0;
+  --ink: #000;
+  --muted: #646464;
+  --white: #fff;
+  --whatsapp: #00c16a;
+  --panel: #eaeae1;
+  --panel-label: #305369;
+  --info-blue: #16a6e1;
+
+  /* Type */
+  --font-display: 'Averia Serif Libre', Georgia, serif;
+  --font-label: 'Sansation', 'Nata Sans', system-ui, sans-serif;
+  --font-body: 'Nata Sans', system-ui, sans-serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive; /* Figma: Snell Roundhand */
+
+  /* Shape */
+  --radius-pill: 99px;
+  --radius-circle: 32px;
+  --radius-panel: 16px;
+  --radius-thumb: 4px;
+  --shadow-polaroid: 0 0 12px rgba(0, 0, 0, 0.1);
+
+  /* Media: the ONE ratio for every product photo/video (cards, showcase, gallery, thumbs). 4:5 portrait. */
+  --media-ratio: 4 / 5;
+
+  /* Layout */
+  --content: 1466px; /* Figma content width (218 → 1684 on a 1902 frame) */
+  --gutter: clamp(20px, 4vw, 32px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+}

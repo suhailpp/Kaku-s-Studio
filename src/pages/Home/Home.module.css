@@ -1,0 +1,145 @@
+/*
+ * Section 1 (the coral hero) is exactly one viewport tall.
+ * Desktop: the Figma composition (1902×1350) is scaled to fit the viewport and centred.
+ *   --u  = one Figma pixel; --ox/--oy centre the composition inside the hero.
+ */
+.page {
+  container-type: inline-size;
+}
+.hero {
+  --u: min(calc(100cqw / 1902), calc(100svh / 1350));
+  --ox: calc((100cqw - 1902 * var(--u)) / 2);
+  --oy: calc((100svh - 1350 * var(--u)) / 2);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  background: var(--coral);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene {
+  position: absolute;
+  left: calc(var(--ox) + 505 * var(--u));
+  top: calc(var(--oy) + 380 * var(--u));
+  width: calc(892 * var(--u));
+  height: calc(590 * var(--u));
+  z-index: -1;
+}
+.wordmark {
+  position: absolute;
+  left: calc(var(--ox) + 767 * var(--u));
+  top: calc(var(--oy) + 574 * var(--u));
+  z-index: 1;
+  pointer-events: none;
+}
+.collage {
+  display: contents;
+}
+
+/* Polaroids: left/top = centre − half the unrotated frame (Figma frames 12:68624 / 12:68632 / 12:68628). */
+.hero .polaroid { z-index: 2; }
+.hero .burqa {
+  left: calc(var(--ox) + 204.71 * var(--u));
+  top: calc(var(--oy) + 177.61 * var(--u));
+  width: calc(474.585 * var(--u));
+}
+.hero .calligraphy {
+  left: calc(var(--ox) + 1210.66 * var(--u));
+  top: calc(var(--oy) + 346.81 * var(--u));
+  width: calc(541.48 * var(--u));
+}
+.hero .bouquet {
+  left: calc(var(--ox) + 812.46 * var(--u));
+  top: calc(var(--oy) + 907.13 * var(--u));
+  width: calc(344.486 * var(--u));
+}
+
+/* Bottom row sits on the hero's edges (32px in Figma). */
+.notes {
+  position: absolute;
+  left: max(20px, calc(32 * var(--u)));
+  right: max(20px, calc(32 * var(--u)));
+  bottom: max(20px, calc(32 * var(--u)));
+  --note-size: max(15px, calc(20 * var(--u)));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  z-index: 3;
+  font-weight: 500;
+  font-size: var(--note-size);
+  line-height: 1.3;
+  color: var(--white);
+}
+.lead {
+  font-weight: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+}
+.orders {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+.spacer { height: 40px; } /* Figma: marquee → footer */
+.leadSecond { display: none; }
+
+/*
+ * Phones and portrait tablets: Figma has no frame, so everything fits in the first screen:
+ * a small sun centred behind the wordmark, then a three-photo collage, then the notes.
+ */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
+  .hero {
+    --u: min(0.75px, calc(100vw / 880));
+    display: flex;
+    flex-direction: column;
+    padding: max(92px, 11svh) 0 18px;
+  }
+  .scene {
+    left: 50%;
+    top: 66px; /* clear gap below the banner */
+    width: min(62vw, 500px);
+    height: auto;
+    aspect-ratio: 892 / 590;
+    translate: -50% 0;
+  }
+  .wordmark {
+    position: relative;
+    left: auto;
+    top: auto;
+    align-self: center;
+    margin: 0;
+  }
+  /* Two photos side by side, the third tucked under them; centred in the space left, sized by screen height. */
+  .collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    flex: 1;
+    min-height: 0;
+    margin-top: max(44px, 6svh); /* clears the sun's bricks */
+    padding: 0 4vw;
+  }
+  .hero .polaroid { position: relative; top: auto; left: auto; }
+  .hero .burqa { width: min(44vw, 21svh, 340px); justify-self: end; margin-right: -2vw; }
+  .hero .calligraphy { width: min(45vw, 21svh, 350px); justify-self: start; margin-top: 4svh; z-index: 3; }
+  .hero .bouquet { grid-column: 1 / -1; justify-self: center; width: min(54vw, 25svh, 400px); margin-top: -0.5svh; z-index: 4; }
+  .notes {
+    position: relative;
+    left: auto; right: auto; bottom: auto;
+    justify-content: center;
+    margin: 16px 20px 0;
+    --note-size: 16px;
+  }
+  .lead { display: none; } /* moves to the second screen (.leadSecond) */
+  .orders { justify-content: center; gap: 12px; white-space: nowrap; }
+  .leadSecond {
+    display: flex;
+    justify-content: center;
+    padding: 28px 24px 20px;
+    --note-size: 15px;
+    text-align: left;
+  }
+  .spacer { height: 28px; }
+}

@@ -1,0 +1,21 @@
+.banner {
+  --k: 1;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(92px * var(--k));
+  overflow: hidden;
+  z-index: 5;
+  pointer-events: none;
+}
+.img {
+  width: calc(1979px * var(--k));
+  max-width: none;
+  height: auto;
+  margin-top: calc(-110px * var(--k));
+}
+@media (max-width: 1199px) {
+  .banner { --k: 0.7; }
+}
+@media (max-width: 767px) {
+  .banner { --k: 0.5; }
+}
