@@ -24,9 +24,12 @@ export function Home() {
   return (
     <div className={styles.page}>
       <section ref={hero} className={styles.hero}>
-        <HeroScene className={styles.scene} />
-        <div className={styles.wordmark}>
-          <Wordmark variant="home" />
+        {/* Desktop: sun and wordmark sit at their Figma positions. Phones: one block, wordmark centred inside the sun. */}
+        <div className={styles.sunBlock}>
+          <HeroScene className={styles.scene} />
+          <div className={styles.wordmark}>
+            <Wordmark variant="home" />
+          </div>
         </div>
 
         <div className={styles.collage}>

@@ -32,6 +32,7 @@
   z-index: 1;
   pointer-events: none;
 }
+.sunBlock,
 .collage {
   display: contents;
 }
@@ -91,25 +92,30 @@
  */
 @media (max-width: 767px), (orientation: portrait) and (max-width: 1199px) {
   .hero {
-    --u: min(0.75px, calc(100vw / 880));
+    /* --sw = sun width. The wordmark is sized from it (--u) so the text always fits inside the dome. */
+    --sw: min(86vw, 520px);
+    --u: calc(var(--sw) / 757);
     display: flex;
     flex-direction: column;
-    padding: max(92px, 11svh) 0 18px;
+    padding: 66px 0 18px; /* clear gap below the banner */
+  }
+  .sunBlock {
+    position: relative;
+    display: block;
+    align-self: center;
+    width: var(--sw);
+    aspect-ratio: 892 / 590;
   }
   .scene {
-    left: 50%;
-    top: 66px; /* clear gap below the banner */
-    width: min(62vw, 500px);
-    height: auto;
-    aspect-ratio: 892 / 590;
-    translate: -50% 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
   }
   .wordmark {
-    position: relative;
-    left: auto;
-    top: auto;
-    align-self: center;
-    margin: 0;
+    left: 50%;
+    top: 57%; /* middle of the dome, where it is widest */
+    translate: -50% -50%;
   }
   /* Two photos side by side, the third tucked under them; centred in the space left, sized by screen height. */
   .collage {
@@ -118,7 +124,7 @@
     align-content: center;
     flex: 1;
     min-height: 0;
-    margin-top: max(44px, 6svh); /* clears the sun's bricks */
+    margin-top: 12px;
     padding: 0 4vw;
   }
   .hero .polaroid { position: relative; top: auto; left: auto; }
