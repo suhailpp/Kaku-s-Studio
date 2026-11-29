@@ -42,7 +42,7 @@ export function Details() {
   if (!category || !product) return <Navigate to={category ? `/${category.id}` : '/'} replace />;
 
   const total = totalPrice(product, size, addOnIds);
-  const link = `${window.location.origin}/${product.category}/${product.slug}`;
+  const link = `${window.location.origin}${import.meta.env.BASE_URL}${product.category}/${product.slug}`;
   const message = buildOrderMessage(product, category, { colour, size, addOnIds, note }, link);
 
   const toggle = (id: string) => setAddOnIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
